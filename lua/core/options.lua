@@ -1,3 +1,6 @@
+-- Enable faster startup by caching compiled Lua modules
+vim.loader.enable()
+
 -- Set to true if you have a Nerd Font installed and selected in the terminal
 vim.g.have_nerd_font = true
 
@@ -7,7 +10,7 @@ vim.g.have_nerd_font = true
 
 -- Make line numbers default
 vim.o.number = true
-vim.o.relativenumber = true
+vim.o.relativenumber = false
 
 -- indentation
 vim.o.tabstop = 4
@@ -15,7 +18,7 @@ vim.o.softtabstop = 4
 vim.o.shiftwidth = 4
 vim.o.expandtab = true
 vim.o.smartindent = true
-vim.o.wrap = false
+vim.o.wrap = true
 
 -- backup and undo
 vim.o.swapfile = false
@@ -54,9 +57,7 @@ vim.o.showmode = false
 -- Sync clipboard between OS and Neovim.
 --  Schedule the setting after `UiEnter` because it can increase startup-time.
 --  See `:help 'clipboard'`
-vim.schedule(function()
-  vim.opt.clipboard:append 'unnamedplus'
-end)
+vim.schedule(function() vim.opt.clipboard:append 'unnamedplus' end)
 
 -- Enable break indent
 vim.o.breakindent = true
